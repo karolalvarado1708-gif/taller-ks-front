@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acceso · Taller de Repuestos KS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="login">
+    <section class="login-hero">
+      <div class="logo"><b>KS</b>
+        <span>Taller de Repuestos KS<small>CONTROL DE INVENTARIO</small></span>
+      </div>
+      <div>
+        <p class="kicker">CADA REPUESTO, BAJO CONTROL</p>
+        <h1>Más orden.<br>Menos faltantes.<br><em>Un taller al día.</em></h1>
+        <p>Centraliza tus repuestos y conoce qué hay, cuánto queda y dónde encontrarlo.</p>
+      </div>
+      <small>© 2026 Taller de Repuestos KS · Inventario seguro</small>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-box">
+        <div class="logo"><b>KS</b>
+          <span>Taller de Repuestos KS<small>CONTROL DE INVENTARIO</small></span>
+        </div>
+
+        <div class="alert" id="alerta" role="alert" hidden></div>
+
+        <!-- Iniciar sesión -->
+        <div id="vistaLogin">
+          <h2>Iniciar sesión</h2>
+          <p>Ingresa tus credenciales para gestionar el inventario del taller.</p>
+          <form id="formLogin" novalidate>
+            <div class="field">
+              <label for="login-email">Correo electrónico</label>
+              <input id="login-email" name="email" type="email" placeholder="admin@tallerks.com" autocomplete="username">
+              <div class="err" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <input id="login-password" name="password" type="password" placeholder="••••••••" autocomplete="current-password">
+              <div class="err" role="alert"></div>
+            </div>
+            <button class="btn primary block" type="submit">Ingresar al inventario</button>
+          </form>
+          <p class="tabs-link">¿No tienes cuenta? <button class="link" type="button" id="irRegistro">Regístrate</button></p>
+        </div>
+
+        <!-- Registro -->
+        <div id="vistaRegistro" hidden>
+          <h2>Crear cuenta</h2>
+          <p>Regístrate para poder agregar, editar y borrar repuestos.</p>
+          <form id="formRegistro" novalidate>
+            <div class="field">
+              <label for="reg-email">Correo electrónico</label>
+              <input id="reg-email" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="username">
+              <div class="err" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="reg-password">Contraseña</label>
+              <input id="reg-password" name="password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+              <div class="err" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="reg-confirmar">Confirmar contraseña</label>
+              <input id="reg-confirmar" name="confirmar" type="password" placeholder="Repite la contraseña" autocomplete="new-password">
+              <div class="err" role="alert"></div>
+            </div>
+            <button class="btn primary block" type="submit">Crear cuenta</button>
+          </form>
+          <p class="tabs-link">¿Ya tienes cuenta? <button class="link" type="button" id="irLogin">Inicia sesión</button></p>
+        </div>
+
+        <div class="login-banner" role="img" aria-label="Estantes del Taller de Repuestos KS"><span>Más orden. Menos faltantes.</span></div>
+        <p class="foot">© 2026 Taller de Repuestos KS · Inventario seguro</p>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="js/pages/index.page.js"></script>
+</body>
+</html>

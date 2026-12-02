@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inventario · Taller de Repuestos KS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><b>KS</b>
+      <span>Taller de Repuestos KS<small>CONSOLA DE INVENTARIO</small></span>
+    </div>
+    <nav aria-label="Principal">
+      <h3>GESTIÓN DEL TALLER</h3>
+      <button class="nav-btn active" type="button" id="navLista">Inventario</button>
+      <button class="nav-btn" type="button" id="navNuevo">Nuevo repuesto</button>
+      <button class="nav-btn logout" type="button" id="btnSalirMenu">Cerrar sesión</button>
+    </nav>
+    <div class="side-note"><b>Sesión iniciada</b>Tus cambios se guardan en la base de datos del taller.</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:.8rem">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <div class="crumbs">Inventario / <b id="migas">Repuestos guardados</b></div>
+      </div>
+      <div class="user">
+        <div><span id="usuarioEmail"></span><small>Sesión activa</small></div>
+        <span class="avatar" id="avatar"></span>
+        <button class="btn logout-btn" type="button" id="btnSalir">Salir</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ===== Vista: lista ===== -->
+      <section id="vistaLista">
+        <div class="page-head">
+          <div>
+            <h1>Repuestos guardados</h1>
+            <p>Consulta existencias y mantén tu inventario al día.</p>
+          </div>
+          <button class="btn primary" type="button" id="btnNuevo">+ Nuevo repuesto</button>
+        </div>
+
+        <div class="alert" id="listaAlerta" role="status" hidden></div>
+
+        <section class="stats" aria-label="Resumen">
+          <div class="stat"><span>Repuestos</span><strong id="stRef">0</strong><small>Referencias guardadas</small></div>
+          <div class="stat"><span>Unidades</span><strong id="stUni">0</strong><small>Disponibles en el taller</small></div>
+          <div class="stat warn"><span>Stock bajo</span><strong id="stLow">0</strong><small>Requieren reposición</small></div>
+        </section>
+        <div class="alert" id="lowAlert" hidden></div>
+
+        <div class="filters">
+          <input type="search" id="q" placeholder="Buscar por nombre, SKU o marca" aria-label="Buscar">
+          <select id="cat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+          <button class="btn toggle" id="lowBtn" type="button" aria-pressed="false">Stock bajo</button>
+        </div>
+
+        <div class="table" id="table">
+          <div class="tr th">
+            <div>REPUESTO / SKU</div><div>COMPATIBILIDAD</div><div>PRECIO COP</div>
+            <div>STOCK</div><div>UBICACIÓN</div><div>ACCIONES</div>
+          </div>
+          <div class="empty" id="empty" hidden>No hay repuestos que coincidan.</div>
+          <div class="tfoot" id="count">Cargando…</div>
+        </div>
+      </section>
+
+      <!-- ===== Vista: formulario (crear / editar) ===== -->
+      <section id="vistaForm" hidden>
+        <div class="page-head">
+          <div>
+            <p class="kicker" id="formKicker"></p>
+            <h1 id="formTitulo"></h1>
+            <p id="formSub"></p>
+          </div>
+          <button class="btn" type="button" id="btnVolver">← Volver al inventario</button>
+        </div>
+
+        <div class="alert error" id="formAlerta" role="alert" hidden></div>
+        <p style="color:var(--mut);font-size:.85rem">Los campos con * son obligatorios.</p>
+
+        <form id="repuestoForm" class="form-simple" novalidate>
+          <div class="card">
+            <h2>Identificación y compatibilidad</h2>
+            <p>Datos para encontrar el repuesto correcto.</p>
+            <div class="cols">
+          <div class="field">
+            <label for="sku">Código / SKU *</label>
+            <input id="sku" name="sku" type="text" placeholder="Ej. FIL-007" >
+            <div class="hint">Usa un código único para identificar el repuesto.</div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="nombre">Nombre del repuesto *</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ej. Filtro de aceite" >
+            <div class="hint">&nbsp;</div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" name="categoria"><option value="">Selecciona una categoría</option></select>
+            <div class="hint">&nbsp;</div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="marca">Marca *</label>
+            <input id="marca" name="marca" type="text" placeholder="Ej. Bosch" >
+            <div class="hint">&nbsp;</div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field full">
+            <label for="compatibilidad">Compatibilidad vehicular *</label>
+            <input id="compatibilidad" name="compatibilidad" type="text" placeholder="Ej. Renault Logan 1.6 2010–2020" >
+            <div class="hint">Indica modelo, motorización y años compatibles.</div>
+            <div class="err" role="alert"></div>
+          </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Precio y existencias</h2>
+            <p>Controla cantidades, mínimos y ubicación.</p>
+            <div class="cols">
+          <div class="field">
+            <label for="precio">Precio de venta (COP) *</label>
+            <input id="precio" name="precio" type="text" placeholder="Ej. 38.000" inputmode="numeric">
+            <div class="hint">Pesos colombianos, sin decimales.</div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="stock">Cantidad disponible *</label>
+            <input id="stock" name="stock" type="text" placeholder="Ej. 18" inputmode="numeric">
+            <div class="hint">Unidades físicas disponibles.</div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="stock_minimo">Stock mínimo *</label>
+            <input id="stock_minimo" name="stock_minimo" type="text" placeholder="Ej. 5" inputmode="numeric">
+            <div class="hint">Umbral para alertar sobre faltantes.</div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="ubicacion">Ubicación en el taller *</label>
+            <input id="ubicacion" name="ubicacion" type="text" placeholder="Ej. Estante A-02" >
+            <div class="hint">&nbsp;</div>
+            <div class="err" role="alert"></div>
+          </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Abastecimiento y detalle</h2>
+            <p>Información de apoyo para la reposición.</p>
+            <div class="field">
+              <label for="proveedor">Proveedor *</label>
+              <input id="proveedor" name="proveedor" type="text" placeholder="Ej. Autopartes Andina">
+              <div class="err" role="alert"></div>
+            </div>
+            <div class="field" style="margin-top:1rem">
+              <label for="foto">Foto del repuesto (ruta o URL)</label>
+              <input id="foto" name="foto" type="text" placeholder="Ej. images/repuestos/filtro-aceite.jpg">
+              <div class="hint">Opcional. Si la dejas vacía se muestra una imagen por defecto.</div>
+              <div class="err" role="alert"></div>
+              <img id="preview" class="thumb" alt="Vista previa de la foto" style="margin-top:.6rem;width:96px;height:96px">
+            </div>
+            <div class="field" style="margin-top:1rem">
+              <label for="descripcion">Descripción</label>
+              <textarea id="descripcion" name="descripcion" placeholder="Referencia técnica, características y recomendaciones…"></textarea>
+              <div class="err" role="alert"></div>
+            </div>
+            <div class="field" style="margin-top:1rem">
+              <label id="estado-label">Estado</label>
+              <div role="radiogroup" aria-labelledby="estado-label">
+                <label for="estado-activo"><input type="radio" id="estado-activo" name="estado" value="activo" checked> Activo</label>
+                <label for="estado-inactivo"><input type="radio" id="estado-inactivo" name="estado" value="inactivo"> Inactivo</label>
+              </div>
+              <div class="err" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="button" id="btnCancelar">Cancelar</button>
+            <button class="btn primary" type="submit" id="btnGuardar">Guardar repuesto</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== Ventana: confirmar eliminación ===== -->
+      <div class="overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+        <div class="modal">
+          <h2 id="mTitle">¿Eliminar este repuesto?</h2>
+          <p>Se retirará del inventario el siguiente registro.</p>
+          <div class="pick" id="mInfo"></div>
+          <p class="warn">Esta acción es permanente y no se puede deshacer.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="mCancel">Cancelar</button>
+            <button class="btn danger" type="button" id="mOk">Confirmar eliminación</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>KS Inventario v2.0</span>
+      <span>Taller, orden y control.</span>
+      <span>Taller de Repuestos KS</span>
+    </footer>
+  </div>
+</div>
+<script type="module" src="js/pages/app.page.js"></script>
+</body>
+</html>
